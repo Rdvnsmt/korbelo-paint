@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Korbelo Paint</string>
+    <string name="action_new">Yeni</string>
+    <string name="new_project_title">Yeni / Temizle</string>
+    <string name="new_project_msg">Mevcut boyama ve otomatik kayıt silinip sıfırdan başlansın mı?</string>
+    <string name="new_project_confirm">Temizle</string>
+    <string name="action_import">+ Aktar</string>
+    <string name="action_export">Dışa</string>
+    <string name="action_undo">Geri Al</string>
+    <string name="action_redo">İleri Al</string>
+    <string name="action_touch_paint">Dokun</string>
+    <string name="action_theme">Tema</string>
+    <string name="action_settings">Ayarlar</string>
+    <string name="action_panel">Panel</string>
+    <string name="dialog_ok">Tamam</string>
+
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_accent">Vurgu Rengi</string>
+    <string name="settings_language">Dil</string>
+    <string name="settings_lang_tr">Türkçe</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_orbit_sens">Döndürme Hassasiyeti</string>
+    <string name="settings_invert_y">Dikey Döndürmeyi Ters Çevir</string>
+    <string name="settings_touch_paint">Parmakla Boyama (Dokun)</string>
+    <string name="settings_default_res">Varsayılan Doku Çözünürlüğü</string>
+    <string name="settings_gpu_engine">GPU Boyama Motoru (FBO)</string>
+    <string name="settings_reset">Varsayılana Sıfırla</string>
+
+    <string name="cam_front">Ön</string>
+    <string name="cam_right">Sağ</string>
+    <string name="cam_top">Üst</string>
+    <string name="cam_focus">Odakla</string>
+
+    <string name="sec_tools">Araçlar</string>
+    <string name="sec_brush">Fırça</string>
+    <string name="sec_spen">S Pen</string>
+    <string name="sec_color">Renk</string>
+    <string name="sec_material">Materyal</string>
+    <string name="sec_layers">Katmanlar</string>
+    <string name="sec_lighting">Işık</string>
+
+    <string name="tool_brush">Fırça</string>
+    <string name="tool_eraser">Silgi</string>
+    <string name="tool_eyedropper">Al</string>
+    <string name="tool_fill">Doldur</string>
+    <string name="tool_smudge">Karıştır</string>
+    <string name="tool_blur">Yumuşat</string>
+
+    <string name="chan_color">Renk</string>
+    <string name="chan_rough">Pürüz</string>
+    <string name="chan_metal">Metal</string>
+
+    <string name="tab_paint">Boya</string>
+    <string name="tab_layers">Katman</string>
+    <string name="tab_light">Işık</string>
+
+    <string name="slider_size">BOYUT</string>
+    <string name="slider_opacity">OPAK</string>
+    <string name="slider_strength">GÜÇ</string>
+    <string name="label_hardness">Sertlik</string>
+    <string name="label_roughness">Pürüz</string>
+    <string name="label_metallic">Metal</string>
+    <string name="label_pressure_size">P → Boyut</string>
+    <string name="label_pressure_opacity">P → Opak</string>
+    <string name="label_layer_opacity">Opaklık</string>
+    <string name="label_env_rotation">Ortam °</string>
+    <string name="label_exposure">Pozlama</string>
+
+    <string name="btn_add_layer">Katman Ekle</string>
+    <string name="btn_save_color">Rengi Kaydet</string>
+    <string name="sec_saved_colors">Kayıtlı Renkler (basılı tut: sil)</string>
+    <string name="msg_color_saved">Renk kaydedildi</string>
+    <string name="msg_color_removed">Kayıtlı renk silindi</string>
+    <string name="btn_reset_camera">Kamerayı Sıfırla</string>
+
+    <string name="view_pbr">PBR</string>
+    <string name="view_color">Renk</string>
+    <string name="view_rough">Pürüz</string>
+    <string name="view_metal">Metal</string>
+
+    <string name="import_title">3B Model İçe Aktar</string>
+    <string name="import_use_existing">Mevcut UV\'yi Kullan</string>
+    <string name="import_auto_uv">Otomatik UV — Akıllı (6-Eksen)</string>
+    <string name="import_auto_uv_cyl">Otomatik UV — Silindirik (Vazo / Yuvarlak)</string>
+    <string name="import_bake_colors">Mevcut doku / vertex rengini taban Base Color\'a bake et</string>
+    <string name="import_resolution">Doku Çözünürlüğü</string>
+    <string name="import_confirm">İçe Aktar</string>
+    <string name="import_cancel">İptal</string>
+    <string name="import_uv_ok">Mevcut UV temiz ve boyamaya uygun görünüyor.</string>
+    <string name="import_uv_missing">UV koordinatı bulunamadı. Otomatik Yeni UV önerilir.</string>
+    <string name="import_uv_palette">Dejenere / palet atlas UV tespit edildi (örn. Korbelo çıktısı). Otomatik Yeni UV önerilir.</string>
+    <string name="import_uv_overlap">Çakışan UV adaları tespit edildi. Otomatik Yeni UV önerilir.</string>
+    <string name="import_uv_oor">UV koordinatları [0,1] dışında. Otomatik Yeni UV önerilir.</string>
+
+    <string name="export_title">Boyanmış Modeli Dışa Aktar</string>
+    <string name="export_glb">GLB (Gömülü BaseColor + MetallicRoughness)</string>
+    <string name="export_png_base">PNG — Base Color</string>
+    <string name="export_png_rough">PNG — Roughness</string>
+    <string name="export_png_metal">PNG — Metallic</string>
+    <string name="export_png_mr">PNG — MetallicRoughness (glTF)</string>
+    <string name="export_done">Dışa aktarma kaydedildi.</string>
+    <string name="export_failed">Dışa aktarma başarısız.</string>
+
+    <string name="theme_title">Tema ve Vurgu Rengi</string>
+    <string name="theme_dark">Korbelo Koyu</string>
+    <string name="theme_blender">Blender Classic</string>
+    <string name="theme_light">Stüdyo Açık</string>
+    <string name="theme_midnight">Gece</string>
+    <string name="accent_auto">Oto</string>
+    <string name="accent_teal">Turkuaz</string>
+    <string name="accent_indigo">İndigo</string>
+    <string name="accent_amber">Kehribar</string>
+    <string name="accent_blue">Mavi</string>
+    <string name="accent_rose">Gül</string>
+    <string name="msg_touch_paint_on">Dokunmatik Boyama: AÇIK (parmakla boyanabilir)</string>
+    <string name="msg_touch_paint_off">Dokunmatik Boyama: KAPALI (sadece S Pen boyar, parmak = kamera/UI)</string>
+
+    <string name="settings_perf_hud">FPS / ms Göstergesi</string>
+    <string name="perf_hud_format">%1$d FPS  •  %2$.1f ms</string>
+
+    <string name="view_normal">Normal</string>
+    <string name="view_emissive">Işıma</string>
+    <string name="view_uv">UV</string>
+    <string name="chan_height">Yüks</string>
+    <string name="chan_emissive">Işıma</string>
+
+    <string name="sec_symmetry">Simetri</string>
+    <string name="btn_part_mask">Parça Maske</string>
+    <string name="btn_part_mask_clear">Maske Temizle</string>
+    <string name="msg_part_mask_pick">Maskelemek için bir parçaya dokun</string>
+    <string name="msg_part_mask_on">Parça maskesi uygulandı</string>
+    <string name="msg_part_mask_off">Parça maskesi temizlendi</string>
+
+    <string name="sec_brush_tip">Fırça Ucu</string>
+    <string name="tip_round">Daire</string>
+    <string name="tip_square">Kare</string>
+    <string name="tip_grunge">Grunge</string>
+    <string name="tip_scratch">Çizik</string>
+    <string name="tip_speckle">Sprey</string>
+    <string name="tip_pores">Gözenek</string>
+    <string name="label_spacing">Aralık</string>
+    <string name="label_jitter">Sapma</string>
+
+    <string name="sec_presets">Hazır Materyal</string>
+    <string name="preset_gold">Altın</string>
+    <string name="preset_chrome">Krom</string>
+    <string name="preset_steel">Çelik</string>
+    <string name="preset_copper">Bakır</string>
+    <string name="preset_plastic">Plastik</string>
+    <string name="preset_rubber">Kauçuk</string>
+    <string name="preset_leather">Deri</string>
+    <string name="preset_wood">Ahşap</string>
+
+    <string name="label_height">Yükseklik</string>
+    <string name="label_emissive">Işıma Gücü</string>
+
+    <string name="sec_smart_mask">Akıllı Maske (AO / Kenar)</string>
+    <string name="mask_off">Kapalı</string>
+    <string name="mask_cavity">Girinti</string>
+    <string name="mask_edge">Kenar</string>
+    <string name="label_mask_strength">Maske Güç</string>
+    <string name="btn_bake_ao">AO &amp; Curvature Bake</string>
+    <string name="msg_ao_baked">AO &amp; Curvature hesaplandı</string>
+
+    <string name="layer_dup">Kopya</string>
+    <string name="layer_merge">Birleştir</string>
+    <string name="blend_normal">Normal</string>
+    <string name="blend_multiply">Çarpma</string>
+    <string name="blend_overlay">Kaplama</string>
+    <string name="blend_screen">Ekran</string>
+    <string name="blend_add">Toplama</string>
+
+    <string name="sec_env_preset">Ortam Işığı</string>
+    <string name="env_studio">Stüdyo</string>
+    <string name="env_daylight">Gün</string>
+    <string name="env_sunset">Gün Batımı</string>
+    <string name="env_dark_rim">Koyu Rim</string>
+
+    <string name="export_png_normal">PNG — Normal</string>
+    <string name="export_png_emissive">PNG — Emissive (Işıma)</string>
+</resources>

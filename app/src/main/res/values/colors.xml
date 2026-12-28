@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default theme: Korbelo Dark (slate matte + teal accent) -->
+    <color name="bg_primary">#16181D</color>
+    <color name="bg_panel">#1D2027</color>
+    <color name="bg_panel_translucent">#1D2027</color>
+    <color name="bg_button">#242832</color>
+    <color name="bg_button_pressed">#2B303C</color>
+    <color name="bg_button_active">#2B303C</color>
+    <color name="bg_surface_elevated">#242832</color>
+
+    <!-- Restrained teal accent -->
+    <color name="accent_primary">#14B8A6</color>
+    <color name="accent_primary_dim">#2614B8A6</color>
+    <color name="accent_scrub_fill">#2414B8A6</color>
+    <color name="accent_text">#5EEAD4</color>
+
+    <!-- Crisp neutrals & 1px hairlines -->
+    <color name="text_primary">#E6E8EE</color>
+    <color name="text_secondary">#8C92A4</color>
+    <color name="divider_color">#2C313C</color>
+    <color name="border_subtle">#2C313C</color>
+    <color name="border_hover">#39404F</color>
+    <color name="danger_red">#D95B5B</color>
+    <color name="row_selected">#242832</color>
+</resources>

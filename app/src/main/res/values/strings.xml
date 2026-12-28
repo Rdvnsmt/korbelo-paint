@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Korbelo Paint</string>
+    <string name="action_new">New</string>
+    <string name="new_project_title">New / Clear Project</string>
+    <string name="new_project_msg">Clear current painting and autosave to start fresh?</string>
+    <string name="new_project_confirm">Clear</string>
+    <string name="action_import">+ Import</string>
+    <string name="action_export">Export</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_redo">Redo</string>
+    <string name="action_touch_paint">Touch</string>
+    <string name="action_theme">Theme</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_panel">Panel</string>
+    <string name="dialog_ok">OK</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_accent">Accent Color</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_lang_tr">Türkçe</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_orbit_sens">Orbit Sensitivity</string>
+    <string name="settings_invert_y">Invert Orbit Y</string>
+    <string name="settings_touch_paint">Finger Painting (Touch)</string>
+    <string name="settings_default_res">Default Texture Resolution</string>
+    <string name="settings_gpu_engine">GPU Painting Engine (FBO)</string>
+    <string name="settings_reset">Reset Defaults</string>
+
+    <string name="cam_front">Front</string>
+    <string name="cam_right">Right</string>
+    <string name="cam_top">Top</string>
+    <string name="cam_focus">Focus</string>
+
+    <string name="sec_tools">Tools</string>
+    <string name="sec_brush">Brush</string>
+    <string name="sec_spen">S Pen</string>
+    <string name="sec_color">Color</string>
+    <string name="sec_material">Material</string>
+    <string name="sec_layers">Layers</string>
+    <string name="sec_lighting">Lighting</string>
+
+    <string name="tool_brush">Brush</string>
+    <string name="tool_eraser">Eraser</string>
+    <string name="tool_eyedropper">Pick</string>
+    <string name="tool_fill">Fill</string>
+    <string name="tool_smudge">Smudge</string>
+    <string name="tool_blur">Blur</string>
+
+    <string name="chan_color">Color</string>
+    <string name="chan_rough">Rough</string>
+    <string name="chan_metal">Metal</string>
+
+    <string name="tab_paint">Paint</string>
+    <string name="tab_layers">Layers</string>
+    <string name="tab_light">Light</string>
+
+    <string name="slider_size">SIZE</string>
+    <string name="slider_opacity">OPAC</string>
+    <string name="slider_strength">STR</string>
+    <string name="label_hardness">Hardness</string>
+    <string name="label_roughness">Rough</string>
+    <string name="label_metallic">Metal</string>
+    <string name="label_pressure_size">P → Size</string>
+    <string name="label_pressure_opacity">P → Opac</string>
+    <string name="label_layer_opacity">Opacity</string>
+    <string name="label_env_rotation">Env Rot</string>
+    <string name="label_exposure">Exposure</string>
+
+    <string name="btn_add_layer">Add Layer</string>
+    <string name="btn_save_color">Save Color</string>
+    <string name="sec_saved_colors">Saved Colors (long-press remove)</string>
+    <string name="msg_color_saved">Color saved</string>
+    <string name="msg_color_removed">Saved color removed</string>
+    <string name="btn_reset_camera">Reset Camera</string>
+
+    <string name="view_pbr">PBR</string>
+    <string name="view_color">Color</string>
+    <string name="view_rough">Rough</string>
+    <string name="view_metal">Metal</string>
+
+    <string name="import_title">Import 3D Model</string>
+    <string name="import_use_existing">Use Existing UV</string>
+    <string name="import_auto_uv">Auto UV — Smart (6-Axis)</string>
+    <string name="import_auto_uv_cyl">Auto UV — Cylindrical (Vase / Round)</string>
+    <string name="import_bake_colors">Bake existing texture / vertex color into Base Color</string>
+    <string name="import_resolution">Texture Resolution</string>
+    <string name="import_confirm">Import</string>
+    <string name="import_cancel">Cancel</string>
+    <string name="import_uv_ok">Existing UV looks clean and paintable.</string>
+    <string name="import_uv_missing">No UV coordinates found. Auto UV is recommended.</string>
+    <string name="import_uv_palette">Degenerate / palette-atlas UV detected (e.g. Korbelo export). Auto UV is recommended.</string>
+    <string name="import_uv_overlap">Overlapping UV islands detected. Auto UV is recommended.</string>
+    <string name="import_uv_oor">UV coordinates extend outside [0,1]. Auto UV is recommended.</string>
+
+    <string name="export_title">Export Painted Model</string>
+    <string name="export_glb">GLB (Embedded BaseColor + MetallicRoughness)</string>
+    <string name="export_png_base">PNG — Base Color</string>
+    <string name="export_png_rough">PNG — Roughness</string>
+    <string name="export_png_metal">PNG — Metallic</string>
+    <string name="export_png_mr">PNG — MetallicRoughness (glTF)</string>
+    <string name="export_done">Export saved successfully.</string>
+    <string name="export_failed">Export failed.</string>
+
+    <string name="theme_title">Theme &amp; Accent</string>
+    <string name="theme_dark">Korbelo Dark</string>
+    <string name="theme_blender">Blender Classic</string>
+    <string name="theme_light">Studio Light</string>
+    <string name="theme_midnight">Midnight</string>
+    <string name="accent_auto">Auto</string>
+    <string name="accent_teal">Teal</string>
+    <string name="accent_indigo">Indigo</string>
+    <string name="accent_amber">Amber</string>
+    <string name="accent_blue">Blue</string>
+    <string name="accent_rose">Rose</string>
+    <string name="msg_touch_paint_on">Touch Paint: ON (finger can paint)</string>
+    <string name="msg_touch_paint_off">Touch Paint: OFF (S Pen only, finger = camera/UI)</string>
+
+    <string name="settings_perf_hud">Show FPS / ms HUD</string>
+    <string name="perf_hud_format">%1$d FPS  •  %2$.1f ms</string>
+
+    <string name="view_normal">Normal</string>
+    <string name="view_emissive">Emiss</string>
+    <string name="view_uv">UV</string>
+    <string name="chan_height">Height</string>
+    <string name="chan_emissive">Emiss</string>
+
+    <string name="sec_symmetry">Symmetry</string>
+    <string name="btn_part_mask">Part Mask</string>
+    <string name="btn_part_mask_clear">Clear Mask</string>
+    <string name="msg_part_mask_pick">Tap a mesh part to mask</string>
+    <string name="msg_part_mask_on">Part mask applied</string>
+    <string name="msg_part_mask_off">Part mask cleared</string>
+
+    <string name="sec_brush_tip">Brush Tip</string>
+    <string name="tip_round">Round</string>
+    <string name="tip_square">Square</string>
+    <string name="tip_grunge">Grunge</string>
+    <string name="tip_scratch">Scratch</string>
+    <string name="tip_speckle">Speckle</string>
+    <string name="tip_pores">Pores</string>
+    <string name="label_spacing">Spacing</string>
+    <string name="label_jitter">Jitter</string>
+
+    <string name="sec_presets">Material Presets</string>
+    <string name="preset_gold">Gold</string>
+    <string name="preset_chrome">Chrome</string>
+    <string name="preset_steel">Steel</string>
+    <string name="preset_copper">Copper</string>
+    <string name="preset_plastic">Plastic</string>
+    <string name="preset_rubber">Rubber</string>
+    <string name="preset_leather">Leather</string>
+    <string name="preset_wood">Wood</string>
+
+    <string name="label_height">Height</string>
+    <string name="label_emissive">Emissive</string>
+
+    <string name="sec_smart_mask">Smart Mask (AO / Edge)</string>
+    <string name="mask_off">Off</string>
+    <string name="mask_cavity">Cavity</string>
+    <string name="mask_edge">Edge</string>
+    <string name="label_mask_strength">Mask Str</string>
+    <string name="btn_bake_ao">Bake AO &amp; Curvature</string>
+    <string name="msg_ao_baked">AO &amp; Curvature baked</string>
+
+    <string name="layer_dup">Dup</string>
+    <string name="layer_merge">Merge</string>
+    <string name="blend_normal">Normal</string>
+    <string name="blend_multiply">Multiply</string>
+    <string name="blend_overlay">Overlay</string>
+    <string name="blend_screen">Screen</string>
+    <string name="blend_add">Add</string>
+
+    <string name="sec_env_preset">Environment Preset</string>
+    <string name="env_studio">Studio</string>
+    <string name="env_daylight">Daylight</string>
+    <string name="env_sunset">Sunset</string>
+    <string name="env_dark_rim">Dark Rim</string>
+
+    <string name="export_png_normal">PNG — Normal</string>
+    <string name="export_png_emissive">PNG — Emissive</string>
+</resources>
