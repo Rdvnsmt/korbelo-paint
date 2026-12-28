@@ -79,3 +79,9 @@ app/src/main/
 Open the repository root in **Android Studio** and let Gradle sync, then build/run the `app` configuration on an `arm64-v8a` device or emulator supporting OpenGL ES 3.0.
 
 > **Note:** Only `gradle/wrapper/gradle-wrapper.properties` is currently tracked (the `gradlew` / `gradlew.bat` scripts are not included yet).
+
+---
+
+## License
+
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see the [LICENSE](LICENSE) file for details.
