@@ -1,6 +1,32 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
 }
+
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile.exists()) {
+        keystorePropertiesFile.inputStream().use { load(it) }
+    }
+}
+
+fun resolveSigningValue(propKey: String, envKey: String): String? {
+    val fromProp = keystoreProperties.getProperty(propKey)?.trim()
+    if (!fromProp.isNullOrEmpty()) return fromProp
+    val fromEnv = System.getenv(envKey)?.trim()
+    return if (!fromEnv.isNullOrEmpty()) fromEnv else null
+}
+
+val releaseStoreFilePath = resolveSigningValue("storeFile", "KORBELO_STORE_FILE")
+val releaseStorePassword = resolveSigningValue("storePassword", "KORBELO_STORE_PASSWORD")
+val releaseKeyAlias = resolveSigningValue("keyAlias", "KORBELO_KEY_ALIAS")
+val releaseKeyPassword = resolveSigningValue("keyPassword", "KORBELO_KEY_PASSWORD")
+val hasReleaseSigning = !releaseStoreFilePath.isNullOrEmpty() &&
+    !releaseStorePassword.isNullOrEmpty() &&
+    !releaseKeyAlias.isNullOrEmpty() &&
+    !releaseKeyPassword.isNullOrEmpty() &&
+    file(releaseStoreFilePath).exists()
 
 android {
     namespace = "com.korbelo.paint"
@@ -36,11 +62,28 @@ android {
                 keyPassword = "android"
             }
         }
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseStoreFilePath!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+            externalNativeBuild {
+                cmake {
+                    cppFlags += listOf("-DNDEBUG")
+                }
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
