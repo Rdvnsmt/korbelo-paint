@@ -1,6 +1,6 @@
 # Korbelo Paint
 
-A mobile 3D PBR texture painting studio for Android, built with a custom **C++20 + OpenGL ES 3.0** GPU painting engine and a **Kotlin** studio interface (`v0.1.0`).
+A mobile 3D PBR texture painting studio for Android, built with a custom **C++20 + OpenGL ES 3.0** GPU painting engine and a **Kotlin** studio interface (`v0.1.1`).
 
 ---
 
