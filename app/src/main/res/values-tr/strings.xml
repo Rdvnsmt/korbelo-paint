@@ -13,6 +13,9 @@
     <string name="action_theme">Tema</string>
     <string name="action_settings">Ayarlar</string>
     <string name="action_panel">Panel</string>
+    <string name="action_tools">Araçlar</string>
+    <string name="cd_focus_mode">Tam ekran</string>
+    <string name="cd_exit_focus">Tam ekrandan çık</string>
     <string name="dialog_ok">Tamam</string>
 
     <string name="settings_title">Ayarlar</string>

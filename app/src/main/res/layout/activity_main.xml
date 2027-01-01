@@ -23,6 +23,16 @@
         android:paddingStart="6dp"
         android:paddingEnd="6dp">
 
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnToggleTools"
+            style="@style/StudioTopButton"
+            android:drawableStart="@drawable/ic_lucide_tools"
+            android:drawablePadding="4dp"
+            android:paddingStart="7dp"
+            android:paddingEnd="7dp"
+            android:text="@string/action_tools"
+            android:visibility="gone" />
+
         <HorizontalScrollView
             android:id="@+id/topLeftScroll"
             android:layout_width="0dp"
@@ -222,6 +232,18 @@
                 android:paddingEnd="9dp"
                 android:text="@string/action_settings" />
 
+            <ImageButton
+                android:id="@+id/btnFocusMode"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:background="@drawable/btn_flat"
+                android:contentDescription="@string/cd_focus_mode"
+                android:padding="12dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_lucide_maximize" />
+
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnTogglePanel"
                 style="@style/StudioTopButton"
@@ -400,6 +422,7 @@
 
             <!-- Side-by-side flat vertical Size & Opacity sliders -->
             <LinearLayout
+                android:id="@+id/sliderRowContainer"
                 android:layout_width="match_parent"
                 android:layout_height="190dp"
                 android:layout_marginTop="2dp"
@@ -918,4 +941,20 @@
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
+
+    <!-- Focus Mode Restore Button (shown only while Focus Mode is active) -->
+    <ImageButton
+        android:id="@+id/btnExitFocus"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/panel_bg"
+        android:contentDescription="@string/cd_exit_focus"
+        android:elevation="16dp"
+        android:padding="9dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_lucide_minimize"
+        android:visibility="gone" />
 </FrameLayout>

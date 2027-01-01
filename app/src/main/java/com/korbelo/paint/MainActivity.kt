@@ -12,6 +12,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.OpenableColumns
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -78,8 +79,19 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnTouchPaint: Button
     private lateinit var btnThemeQuick: ImageButton
     private lateinit var btnSettings: Button
+    private lateinit var btnToggleTools: Button
     private lateinit var btnTogglePanel: Button
+    private lateinit var btnFocusMode: ImageButton
+    private lateinit var btnExitFocus: ImageButton
+    private lateinit var sliderRowContainer: LinearLayout
     private lateinit var tvPerfHud: TextView
+    private val isPhone: Boolean get() = resources.configuration.smallestScreenWidthDp < 600
+    private var leftPanelVisible = true
+    private var focusModeActive = false
+    private var savedLeftPanelVisible = true
+    private var savedRightPanelVisible = true
+    private var savedCameraBarVisible = true
+    private var savedPerfHudVisible = true
 
     private lateinit var btnCamFront: Button
     private lateinit var btnCamRight: Button
@@ -244,6 +256,9 @@ class MainActivity : AppCompatActivity() {
         setupControls()
         syncEngineDefaults()
         applyTheme()
+        if (isPhone) {
+            applyPhoneResponsiveLayout()
+        }
         refreshLayersUi()
     }
 
@@ -414,7 +429,11 @@ class MainActivity : AppCompatActivity() {
         btnTouchPaint = findViewById(R.id.btnTouchPaint)
         btnThemeQuick = findViewById(R.id.btnThemeQuick)
         btnSettings = findViewById(R.id.btnSettings)
+        btnToggleTools = findViewById(R.id.btnToggleTools)
         btnTogglePanel = findViewById(R.id.btnTogglePanel)
+        btnFocusMode = findViewById(R.id.btnFocusMode)
+        btnExitFocus = findViewById(R.id.btnExitFocus)
+        sliderRowContainer = findViewById(R.id.sliderRowContainer)
         tvPerfHud = findViewById(R.id.tvPerfHud)
 
         btnCamFront = findViewById(R.id.btnCamFront)
@@ -716,14 +735,14 @@ class MainActivity : AppCompatActivity() {
 
         btnThemeQuick.setOnClickListener { showThemeQuickDialog() }
         btnSettings.setOnClickListener { showSettingsDialog() }
-        btnTogglePanel.setOnClickListener {
-            rightPanelVisible = !rightPanelVisible
-            rightPanelScroll.visibility = if (rightPanelVisible) View.VISIBLE else View.GONE
-            val lp = cameraQuickBar.layoutParams as FrameLayout.LayoutParams
-            lp.marginEnd = if (rightPanelVisible) dp(260) else dp(10)
-            cameraQuickBar.layoutParams = lp
-            refreshButtonStates()
+        btnToggleTools.setOnClickListener {
+            setLeftPanelVisible(!leftPanelVisible)
         }
+        btnTogglePanel.setOnClickListener {
+            setRightPanelVisible(!rightPanelVisible)
+        }
+        btnFocusMode.setOnClickListener { setFocusMode(true) }
+        btnExitFocus.setOnClickListener { setFocusMode(false) }
 
         // Camera Quick Bar presets
         btnCamFront.setOnClickListener { PaintEngineBridge.nativeSetCameraPreset(0); viewport.requestRender() }
@@ -1130,7 +1149,7 @@ class MainActivity : AppCompatActivity() {
             btnViewPbr, btnViewColor, btnViewRough, btnViewMetal, btnViewNormal, btnViewEmissive, btnViewUv,
             btnNewProject, btnImport, btnExport, btnTexRes,
             btnChanColor, btnChanRough, btnChanMetal, btnChanHeight, btnChanEmissive,
-            btnTouchPaint, btnSettings, btnTogglePanel,
+            btnTouchPaint, btnSettings, btnToggleTools, btnTogglePanel,
             btnCamFront, btnCamRight, btnCamTop, btnCamFocus,
             btnToolBrush, btnToolEraser, btnToolPick, btnToolFill, btnToolSmudge, btnToolBlur,
             btnPressureSize, btnPressureOpacity, btnSymX, btnSymY, btnSymZ, btnPartMask,
@@ -1148,10 +1167,12 @@ class MainActivity : AppCompatActivity() {
             b.compoundDrawablesRelative.filterNotNull().forEach { it.setTintList(iconTints) }
         }
 
-        listOf(btnUndo, btnRedo, btnThemeQuick).forEach { ib ->
+        listOf(btnUndo, btnRedo, btnThemeQuick, btnFocusMode).forEach { ib ->
             ib.background = PaintTheme.createGhostButtonDrawable(tokens, density)
             ib.imageTintList = iconTints
         }
+        btnExitFocus.background = PaintTheme.createFloatingPanelDrawable(tokens, density)
+        btnExitFocus.imageTintList = iconTints
 
         sliderSize.applyTheme(tokens)
         sliderOpacity.applyTheme(tokens)
@@ -1173,6 +1194,167 @@ class MainActivity : AppCompatActivity() {
             Color.blue(tokens.bg) / 255f
         )
         viewport.requestRender()
+    }
+
+    private fun setLeftPanelVisible(visible: Boolean) {
+        if (isPhone && visible && rightPanelVisible) {
+            setRightPanelVisible(false)
+        }
+        leftPanelVisible = visible
+        leftToolbarScroll.visibility = if (visible) View.VISIBLE else View.GONE
+        btnToggleTools.isSelected = visible
+        val lp = tvPerfHud.layoutParams as FrameLayout.LayoutParams
+        lp.marginStart = if (isPhone) {
+            if (visible) dp(172) else dp(6)
+        } else {
+            if (visible) dp(184) else dp(6)
+        }
+        tvPerfHud.layoutParams = lp
+    }
+
+    private fun setRightPanelVisible(visible: Boolean) {
+        if (isPhone && visible && leftPanelVisible) {
+            setLeftPanelVisible(false)
+        }
+        rightPanelVisible = visible
+        rightPanelScroll.visibility = if (visible) View.VISIBLE else View.GONE
+        val lp = cameraQuickBar.layoutParams as FrameLayout.LayoutParams
+        lp.marginEnd = if (isPhone) {
+            if (visible) dp(200) else dp(6)
+        } else {
+            if (visible) dp(260) else dp(10)
+        }
+        cameraQuickBar.layoutParams = lp
+        refreshButtonStates()
+    }
+
+    private fun setFocusMode(enabled: Boolean) {
+        if (enabled == focusModeActive) return
+        focusModeActive = enabled
+        if (enabled) {
+            savedLeftPanelVisible = leftToolbarScroll.visibility == View.VISIBLE
+            savedRightPanelVisible = rightPanelScroll.visibility == View.VISIBLE
+            savedCameraBarVisible = cameraQuickBar.visibility == View.VISIBLE
+            savedPerfHudVisible = tvPerfHud.visibility == View.VISIBLE
+            topHeaderBar.visibility = View.GONE
+            leftToolbarScroll.visibility = View.GONE
+            rightPanelScroll.visibility = View.GONE
+            cameraQuickBar.visibility = View.GONE
+            tvPerfHud.visibility = View.GONE
+            btnExitFocus.visibility = View.VISIBLE
+        } else {
+            btnExitFocus.visibility = View.GONE
+            topHeaderBar.visibility = View.VISIBLE
+            leftToolbarScroll.visibility = if (savedLeftPanelVisible) View.VISIBLE else View.GONE
+            rightPanelScroll.visibility = if (savedRightPanelVisible) View.VISIBLE else View.GONE
+            cameraQuickBar.visibility = if (savedCameraBarVisible) View.VISIBLE else View.GONE
+            tvPerfHud.visibility = if (savedPerfHudVisible) View.VISIBLE else View.GONE
+        }
+    }
+
+    private fun applyPhoneResponsiveLayout() {
+        btnToggleTools.visibility = View.VISIBLE
+
+        // Compact top bar (~40dp height, ~34dp buttons, ~2dp margins, 11sp text)
+        topHeaderBar.layoutParams = topHeaderBar.layoutParams.apply { height = dp(40) }
+        topHeaderBar.setPadding(dp(2), 0, dp(2), 0)
+        fun compactTopTree(v: View) {
+            when (v) {
+                is Button -> {
+                    v.layoutParams = (v.layoutParams as? ViewGroup.MarginLayoutParams)?.apply {
+                        height = dp(34)
+                        marginStart = dp(2)
+                        marginEnd = dp(2)
+                    } ?: v.layoutParams
+                    v.minHeight = dp(34)
+                    v.minWidth = dp(34)
+                    v.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+                    v.setPadding(dp(6), 0, dp(6), 0)
+                }
+                is ImageButton -> {
+                    v.layoutParams = (v.layoutParams as? ViewGroup.MarginLayoutParams)?.apply {
+                        width = dp(34)
+                        height = dp(34)
+                        marginStart = dp(2)
+                        marginEnd = dp(2)
+                    } ?: v.layoutParams
+                    v.setPadding(dp(8), dp(8), dp(8), dp(8))
+                }
+                is ViewGroup -> {
+                    for (i in 0 until v.childCount) compactTopTree(v.getChildAt(i))
+                }
+                else -> {
+                    val lp = v.layoutParams as? ViewGroup.MarginLayoutParams
+                    if (lp != null && lp.width <= dp(2)) {
+                        lp.height = dp(18)
+                        lp.marginStart = dp(2)
+                        lp.marginEnd = dp(2)
+                        v.layoutParams = lp
+                    }
+                }
+            }
+        }
+        compactTopTree(topHeaderBar)
+
+        fun compactPanelButtons(v: View, btnH: Int, textSp: Float) {
+            when (v) {
+                is Button -> {
+                    v.layoutParams = (v.layoutParams as? ViewGroup.MarginLayoutParams)?.apply {
+                        height = dp(btnH)
+                        marginStart = dp(2)
+                        marginEnd = dp(2)
+                        topMargin = minOf(topMargin, dp(2))
+                        bottomMargin = minOf(bottomMargin, dp(2))
+                    } ?: v.layoutParams
+                    v.minHeight = dp(btnH)
+                    v.minWidth = dp(30)
+                    v.setTextSize(TypedValue.COMPLEX_UNIT_SP, textSp)
+                    v.setPadding(dp(4), 0, dp(4), 0)
+                }
+                is ViewGroup -> {
+                    for (i in 0 until v.childCount) compactPanelButtons(v.getChildAt(i), btnH, textSp)
+                }
+            }
+        }
+
+        // Compact Left Tool & Slider Drawer (168dp, starts closed)
+        (leftToolbarScroll.layoutParams as FrameLayout.LayoutParams).let { lp ->
+            lp.width = dp(168)
+            lp.topMargin = dp(40)
+            leftToolbarScroll.layoutParams = lp
+        }
+        leftToolbarScroll.getChildAt(0)?.setPadding(dp(4), dp(4), dp(4), dp(4))
+        sliderRowContainer.layoutParams = sliderRowContainer.layoutParams.apply { height = dp(136) }
+        compactPanelButtons(leftToolbarScroll, 32, 10.5f)
+
+        // Compact Right Inspector Drawer (196dp, starts closed)
+        (rightPanelScroll.layoutParams as FrameLayout.LayoutParams).let { lp ->
+            lp.width = dp(196)
+            lp.topMargin = dp(40)
+            rightPanelScroll.layoutParams = lp
+        }
+        rightPanelScroll.getChildAt(0)?.setPadding(dp(4), dp(4), dp(4), dp(4))
+        compactPanelButtons(rightPanelScroll, 34, 10.5f)
+
+        // Compact Camera Quick Bar
+        (cameraQuickBar.layoutParams as FrameLayout.LayoutParams).let { lp ->
+            lp.height = dp(34)
+            lp.topMargin = dp(44)
+            cameraQuickBar.layoutParams = lp
+        }
+        compactPanelButtons(cameraQuickBar, 30, 10.5f)
+
+        // Compact Perf HUD
+        (tvPerfHud.layoutParams as FrameLayout.LayoutParams).let { lp ->
+            lp.topMargin = dp(44)
+            tvPerfHud.layoutParams = lp
+        }
+        tvPerfHud.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f)
+        tvPerfHud.setPadding(dp(6), dp(2), dp(6), dp(2))
+
+        // Start with both panels closed on phone for unobstructed 3D viewport
+        setLeftPanelVisible(false)
+        setRightPanelVisible(false)
     }
 
     private fun refreshButtonStates() {
