@@ -4,7 +4,7 @@ A mobile 3D PBR texture painting studio for Android, built with a custom **C++20
 
 > **Download APK:** Get the latest pre-release build from [GitHub Releases](https://github.com/Rdvnsmt/korbelo-paint/releases) *(early alpha — bug reports and feedback welcome!)*.
 
-![Korbelo Paint Screenshot](docs/screenshot.png)
+![Korbelo Paint Demo](docs/demo.gif)
 
 ---
 
