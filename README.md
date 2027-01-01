@@ -2,6 +2,8 @@
 
 A mobile 3D PBR texture painting studio for Android, built with a custom **C++20 + OpenGL ES 3.0** GPU painting engine and a **Kotlin** studio interface (`v0.1.1`).
 
+> **Download APK:** Get the latest pre-release build from [GitHub Releases](https://github.com/Rdvnsmt/korbelo-paint/releases) *(early alpha — bug reports and feedback welcome!)*.
+
 ---
 
 ## Features
@@ -79,6 +81,17 @@ app/src/main/
 Open the repository root in **Android Studio** and let Gradle sync, then build/run the `app` configuration on an `arm64-v8a` device or emulator supporting OpenGL ES 3.0.
 
 > **Note:** Only `gradle/wrapper/gradle-wrapper.properties` is currently tracked (the `gradlew` / `gradlew.bat` scripts are not included yet).
+
+---
+
+## Korbelo Creative Suite
+
+| App | Description | Download |
+|---|---|---|
+| **[Korbelo](https://github.com/Rdvnsmt/korbelo)** | 3D Modeling & Sculpting (C++20 / OpenGL ES 3.0) | [Releases](https://github.com/Rdvnsmt/korbelo/releases) |
+| **[Korbelo Paint](https://github.com/Rdvnsmt/korbelo-paint)** | 3D PBR Texture Painting (C++20 / OpenGL ES 3.0) | [Releases](https://github.com/Rdvnsmt/korbelo-paint/releases) |
+| **[Korbelo Draw](https://github.com/Rdvnsmt/korbelo-draw)** | 2D Digital Drawing & Painting (C++20 / OpenGL ES 3.0) | [Releases](https://github.com/Rdvnsmt/korbelo-draw/releases) |
+| **[Korbelo Pixel](https://github.com/Rdvnsmt/korbelo-pixel)** | Pixel Art & Sprite Animation (Kotlin) | [Releases](https://github.com/Rdvnsmt/korbelo-pixel/releases) |
 
 ---
 
